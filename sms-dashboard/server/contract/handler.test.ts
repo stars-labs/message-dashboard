@@ -166,6 +166,7 @@ describe('contract routes', () => {
       { method: 'POST', path: '/api/calls/connect' },
       { method: 'POST', path: '/api/calls/renegotiate' },
       { method: 'POST', path: '/api/calls/hangup' },
+      { method: 'POST', path: '/api/voice/query' },
     ]);
   });
 

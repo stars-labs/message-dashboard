@@ -23,6 +23,7 @@ import { keywordsHandler } from '../handlers/keywords.js';
 import { messagesHandler } from '../handlers/messages.js';
 import { phonesHandler } from '../handlers/phones.js';
 import { usersHandler } from '../handlers/users.js';
+import { voiceHandler } from '../handlers/voice.js';
 import type { AuthorizedRunner } from '../utils/runner-auth.js';
 import type { AppRequest } from '../worker-context.js';
 
@@ -364,6 +365,11 @@ export const router = os.router({
     ),
     hangup: os.calls.hangup.handler(({ context, input }) =>
       callsHandler.hangup(context.request, input),
+    ),
+  },
+  voice: {
+    query: os.voice.query.handler(({ context, input }) =>
+      voiceHandler.query(context.request, input),
     ),
   },
 });

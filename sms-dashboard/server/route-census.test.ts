@@ -77,6 +77,7 @@ const EXPECTED = [
   ['POST', '/api/calls/connect'],
   ['POST', '/api/calls/renegotiate'],
   ['POST', '/api/calls/hangup'],
+  ['POST', '/api/voice/query'],
   // The legacy Router. /favicon.ico, /login, /callback and /logout stay outside
   // the contract for good: they are browser redirects, not the JSON API.
   ['GET', '/favicon.ico'],
