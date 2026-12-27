@@ -71,10 +71,7 @@ function auth(token: string | null = TOKEN): Record<string, string> {
 function callVoice(
   db: D1 & D1Batch,
   body: unknown,
-  {
-    token = TOKEN,
-    bindings = {},
-  }: { token?: string | null; bindings?: Partial<AppEnv> } = {},
+  { token = TOKEN, bindings = {} }: { token?: string | null; bindings?: Partial<AppEnv> } = {},
 ) {
   return callWorker('POST', '/api/voice/query', {
     headers: { 'Content-Type': 'application/json', ...auth(token) },
@@ -83,10 +80,7 @@ function callVoice(
   });
 }
 
-async function voiceResult(
-  db: D1 & D1Batch,
-  body: unknown,
-): Promise<VoiceQueryResponse> {
+async function voiceResult(db: D1 & D1Batch, body: unknown): Promise<VoiceQueryResponse> {
   const { response } = await callVoice(db, body);
   expect(response.status).toBe(200);
   expect(response.headers.get('Content-Type')).toBe('application/json;charset=utf-8');
@@ -419,14 +413,16 @@ describe('fleet_status', () => {
       truncated: false,
     });
     expect(data.sims).toHaveLength(6);
-    expect(data.sims.map(({ label, iccid, sim_status }) => ({ label, iccid, sim_status }))).toEqual([
-      { label: 'S01', iccid: 'A', sim_status: 'active' },
-      { label: 'S02', iccid: 'B', sim_status: 'offline' },
-      { label: 'S03', iccid: 'C', sim_status: 'sim_error' },
-      { label: 'S04', iccid: 'D', sim_status: 'iccid_mismatch' },
-      { label: 'S05', iccid: 'E', sim_status: 'unassigned' },
-      { label: 'S06', iccid: 'F', sim_status: 'no_modem' },
-    ]);
+    expect(data.sims.map(({ label, iccid, sim_status }) => ({ label, iccid, sim_status }))).toEqual(
+      [
+        { label: 'S01', iccid: 'A', sim_status: 'active' },
+        { label: 'S02', iccid: 'B', sim_status: 'offline' },
+        { label: 'S03', iccid: 'C', sim_status: 'sim_error' },
+        { label: 'S04', iccid: 'D', sim_status: 'iccid_mismatch' },
+        { label: 'S05', iccid: 'E', sim_status: 'unassigned' },
+        { label: 'S06', iccid: 'F', sim_status: 'no_modem' },
+      ],
+    );
     expect(data.sims[0]).toMatchObject({
       carrier: 'China Mobile',
       country: 'CN',
@@ -555,9 +551,9 @@ describe('sim_status', () => {
       'S01',
     ]);
     const literalPercent = await voiceResult(db.db, { operation: 'sim_status', query: '%' });
-    expect(v.parse(SimStatusResult, literalPercent.data).matches.map((match) => match.label)).toEqual([
-      'S01',
-    ]);
+    expect(
+      v.parse(SimStatusResult, literalPercent.data).matches.map((match) => match.label),
+    ).toEqual(['S01']);
     const limited = await voiceResult(db.db, {
       operation: 'sim_status',
       query: 'mobile',
@@ -676,9 +672,9 @@ describe('search_messages', () => {
       operation: 'search_messages',
       phone_iccid: 'iccid-1',
     });
-    expect(
-      v.parse(SearchMessagesResult, bySim.data).messages.map((message) => message.id),
-    ).toEqual(['m-otp', 'm-hello', 'm-sent', 'm-old']);
+    expect(v.parse(SearchMessagesResult, bySim.data).messages.map((message) => message.id)).toEqual(
+      ['m-otp', 'm-hello', 'm-sent', 'm-old'],
+    );
 
     const unreadOnly = await voiceResult(db.db, {
       operation: 'search_messages',
