@@ -2,10 +2,6 @@
 
 A distributed SMS management system for 100+ USB modems running on Orange Pi hardware, with a web dashboard hosted on Cloudflare.
 
-## Harbour Voice
-
-**Twilio Voice AI Hackathon Project** - Voice interface to query fleet status, SIM info, messages, verification codes and balances via phone call. See [`harbour-voice/README.md`](harbour-voice/README.md).
-
 ## Architecture
 
 ![System architecture](docs/architecture/message-dashboard.svg)

@@ -10,7 +10,6 @@ import { keywords } from './keywords.js';
 import { messages } from './messages.js';
 import { runnerContract } from './runner.js';
 import { users } from './users.js';
-import { voice } from './voice.js';
 
 /** Every route served through the contract; the rest still go to the legacy Router. */
 export const contract = {
@@ -28,5 +27,4 @@ export const contract = {
   balanceRunners,
   carrierBills,
   calls,
-  voice,
 };
