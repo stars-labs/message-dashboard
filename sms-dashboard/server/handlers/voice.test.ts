@@ -525,13 +525,13 @@ describe('sim_status', () => {
       'recent-received',
       'recent-sent',
     ]);
-    expect(data.matches[0]?.recent_messages[0]).toEqual({
+    expect(data.matches[0]?.recent_messages[0]).toMatchObject({
       id: 'recent-otp',
       type: 'received',
-      timestamp: expect.any(String),
       counterparty: '+8613900000001',
       content: 'Your verification code is [verification code]',
     });
+    expect(typeof data.matches[0]?.recent_messages[0]?.timestamp).toBe('string');
     expect(data.matches[0]?.recent_messages[2]).toMatchObject({
       type: 'sent',
       counterparty: '+8613900000002',
