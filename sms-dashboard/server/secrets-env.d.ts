@@ -15,4 +15,5 @@ interface Env {
   TURN_KEY_ID?: string;
   TURN_API_TOKEN?: string;
   USE_AUTH0_ROLES?: string;
+  VOICE_AGENT_TOKEN?: string;
 }

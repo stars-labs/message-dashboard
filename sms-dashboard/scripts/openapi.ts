@@ -17,6 +17,12 @@ const securitySchemes: Record<string, OpenAPI.SecuritySchemeObject> = {
   },
   auth0: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
   daemonKey: { type: 'apiKey', in: 'header', name: 'X-API-Key' },
+  voiceToken: {
+    type: 'apiKey',
+    in: 'header',
+    name: 'Authorization',
+    description: 'Bearer token matching the VOICE_AGENT_TOKEN secret.',
+  },
 };
 
 const responses: Record<string, OpenAPI.ResponseObject> = {
@@ -64,6 +70,8 @@ function security(access: Access): OpenAPI.SecurityRequirementObject[] {
       return [{ daemonKey: [] }];
     case 'runner':
       return [{ daemonKey: [] }, { auth0: [access.scope] }];
+    case 'voice':
+      return [{ voiceToken: [] }];
   }
 }
 
