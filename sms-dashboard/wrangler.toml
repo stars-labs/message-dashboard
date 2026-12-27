@@ -81,5 +81,4 @@ enabled = true
 # AUTH0_M2M_CLIENT_SECRET - Auth0 Management API machine-to-machine client secret
 # AUTH0_AUDIENCE - Required Auth0 API identifier used by web and Balance Agent tokens
 # API_KEY - API key for Orange Pi integration
-# VOICE_AGENT_TOKEN - bearer token for the read-only Harbour Voice query route
 # ALERT_RECIPIENTS - comma-separated alert email addresses, each a verified destination

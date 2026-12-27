@@ -88,7 +88,6 @@ describe('the OpenAPI document', () => {
       'POST /api/calls/connect',
       'POST /api/calls/renegotiate',
       'POST /api/calls/hangup',
-      'POST /api/voice/query',
     ]);
   });
 
@@ -104,7 +103,6 @@ describe('the OpenAPI document', () => {
       { session: ['users.write'] },
       { auth0: ['users.write'] },
     ]);
-    expect(operation('/api/voice/query', 'post').security).toEqual([{ voiceToken: [] }]);
   });
 
   test('describes the error format each route answers', () => {

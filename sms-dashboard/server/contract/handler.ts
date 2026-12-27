@@ -17,7 +17,6 @@ import { handleAuth0 } from '../middleware/auth0.js';
 import { authorize } from '../middleware/authorize.js';
 import { enrichUserPermissions } from '../middleware/rbac.js';
 import { authorizeRunnerControl, type AuthorizedRunner } from '../utils/runner-auth.js';
-import { requireVoiceToken } from '../utils/voice-token.js';
 import type { AppRequest } from '../worker-context.js';
 import { daemonErrorOf, problemOf, problemResponse, type DaemonErrors } from './errors.js';
 import { router, type ContractContext } from './router.js';
@@ -60,10 +59,6 @@ async function admit(access: Access, request: AppRequest): Promise<Admission> {
     case 'user': {
       const refused = await authorize(request, access.permission);
       return refused ? { refused: await asProblem(refused) } : ADMITTED;
-    }
-    case 'voice': {
-      const refused = await requireVoiceToken(request);
-      return refused ? { refused } : ADMITTED;
     }
   }
 }
